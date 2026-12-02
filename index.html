@@ -217,6 +217,14 @@ h1{font:700 clamp(40px,5.6vw,64px)/1.0 Oswald,Rift,sans-serif;text-transform:upp
 .track.partner + .track.partner{margin-top:18px}
 .track.partner.s .th{background:linear-gradient(150deg,#474342,#282828)}
 .track.partner.s .fac .av{background:#282828}
+.track.partner .plogo{display:block;margin-bottom:auto;padding-bottom:28px;animation:logoin .8s cubic-bezier(.2,.8,.2,1) both}
+.track.partner .plogo img{display:block;width:min(220px,80%);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.track.partner:hover .plogo img{transform:translateY(-3px) scale(1.04)}
+.track.partner.s .plogo img{width:min(240px,85%)}
+@keyframes logoin{from{opacity:0;transform:translateY(10px)}}
+.track.partner .th{min-height:260px}
+.tm{margin:14px 0 0;font-size:12.5px;color:var(--soft)}
+@media(max-width:960px){.track.partner .th{min-height:0}.track.partner .plogo{padding-bottom:18px}.track.partner .plogo img{width:min(180px,60%)}}
 .pnote{margin:18px 0 0;padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid #807876;font-size:15px;color:var(--soft)}
 .pnote b{color:var(--head)}
 @media(max-width:960px){#partner{max-width:620px}.track.partner{flex-direction:column}.track.partner .th{flex:none}.track.partner .bd{grid-template-columns:1fr}.track.partner .slots{grid-column:1;grid-row:auto}}
@@ -388,10 +396,10 @@ const TRACKS = [
   {k:'i', name:'Canvas Intermediate', c:'var(--ti)', step:'Step 3', fac:'Rebekah Wright', email:'Rebekah_Wright@redlands.edu', ini:'RW',
    desc:'Next-level Canvas skills for faculty who know the basics.',
    learn:['Building and using rubrics','Weighted assignment groups','Grading schemes, and more']},
-  {k:'p', name:'Perusall Essentials', c:'var(--tp)', step:'Partner session', partner:true, host:'Perusall', fac:'Ryan Alexander, Perusall', email:'Iyan_Barrera-Sandri@redlands.edu', contact:'Questions: ', ini:'P',
+  {k:'p', name:'Perusall Essentials', c:'var(--tp)', step:'Partner session', partner:true, host:'Perusall', logo:'perusall-logo.avif', logoWeb:'https://cdn.prod.website-files.com/650de2cdb48e0f9865830785/66c387109d87cb8a48eae15b_Perusall%20logo%20yellow.avif', logoAlt:'Perusall', fac:'Ryan Alexander, Perusall', email:'Iyan_Barrera-Sandri@redlands.edu', contact:'Questions: ', ini:'P',
    desc:"Get ready for the spring semester with a practical refresher on Perusall. Whether you're new to Perusall or looking for a review, this onboarding covers the essentials and leaves time for questions.",
    learn:['Setting up assignments','Configuring course settings','Supporting student engagement','New and improved features, plus best practices']},
-  {k:'s', name:'Bodyswaps Intro', c:'var(--ts)', step:'Partner session', partner:true, host:'Bodyswaps', fac:'Brittany Watkins, Bodyswaps', email:'Iyan_Barrera-Sandri@redlands.edu', contact:'Questions: ', ini:'B',
+  {k:'s', name:'Bodyswaps Intro', c:'var(--ts)', step:'Partner session', partner:true, host:'Bodyswaps', logo:'bodyswaps-logo.png', logoWeb:'https://support.bodyswaps.co/hs-fs/hubfs/Primary%20White%20High%20Res.png?width=800&height=125&name=Primary%20White%20High%20Res.png', logoAlt:'Bodyswaps', fac:'Brittany Watkins, Bodyswaps', email:'Iyan_Barrera-Sandri@redlands.edu', contact:'Questions: ', ini:'B',
    desc:'Bodyswaps is a virtual soft-skills tool the university has access to. Get an introduction to its features and how you might use it with students.',
    learn:['Pre-built modules','AI-generated scenarios','Interview feedback and reflections']}
 ];
@@ -436,7 +444,7 @@ $('#tl').innerHTML = TRACKS.filter(t => !t.partner).map((t,i) => {
 $('#chips').innerHTML = `<button type="button" class="chip" data-k="all" aria-pressed="true">All topics</button>` + TRACKS.map(t => `<button type="button" class="chip" data-k="${t.k}" aria-pressed="false"><i style="--c:${t.c}"></i>${t.name}</button>`).join('');
 const card = (t,i) => `
   <article class="track ${t.k}${t.partner?' partner':''} reveal" data-k="${t.k}" style="--c:${t.c}">
-    <div class="th"><span class="n" aria-hidden="true">${t.partner ? '' : '0'+(i+1)}</span><small>${t.partner ? t.step + ' · Hosted by ' + t.host : t.step + ' · 1 hour'}</small><h3>${t.name}</h3></div>
+    <div class="th">${t.logo ? `<span class="plogo"><img src="${t.logo}" data-web="${t.logoWeb}" alt="${t.logoAlt}" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.web}else{this.parentNode.remove()}"></span>` : ''}<span class="n" aria-hidden="true">${t.partner ? '' : '0'+(i+1)}</span><small>${t.partner ? t.step + ' · Hosted by ' + t.host : t.step + ' · 1 hour'}</small><h3>${t.name}</h3></div>
     <div class="bd">
       <p>${t.desc}</p>
       <ul class="learn">${t.learn.map(l=>`<li>${l}</li>`).join('')}</ul>
@@ -444,7 +452,7 @@ const card = (t,i) => `
       <div class="slots">${S.filter(s=>s.t===t.k).map(s => { const u = until(s); return `
         <div class="slot${u.past?' past':''}" id="s${s.id}" style="--c:${t.c}">
           <div class="cal"><small>Jan</small><b>${s.d}</b><em>${WS[dow(s.d)]}</em></div>
-          <span class="when">${fullDate(s)} · ${s.time}</span>
+          <span class="when">${fullDate(s)} · <span style="white-space:nowrap">${s.time}</span></span>
           <span class="meta"><span>${where(s)}</span><span class="cd">${u.txt}</span></span>
           <a class="reg" href="${url(s)}" target="_blank" rel="noopener" aria-label="Register for ${t.name}, ${fullDate(s)}, ${s.time}">${u.past ? 'Registration closed' : `Register for Jan. ${s.d}`} <span aria-hidden="true">→</span></a>${s.zoom && !u.past ? `<a class="zoom" href="${s.zoom}" target="_blank" rel="noopener">Then register on Zoom for the link&nbsp;<span aria-hidden="true">→</span></a>` : ''}
         </div>`; }).join('')}
@@ -452,7 +460,7 @@ const card = (t,i) => `
     </div>
   </article>`;
 $('#tracks').innerHTML = TRACKS.filter(t => !t.partner).map(card).join('');
-$('#partner').innerHTML = `<span class="kick plk"><i></i>Also in January · From our partners</span>` + TRACKS.filter(t => t.partner).map(t => card(t, 3)).join('');
+$('#partner').innerHTML = `<span class="kick plk"><i></i>Also in January · From our partners</span>` + TRACKS.filter(t => t.partner).map(t => card(t, 3)).join('') + `<p class="tm">Perusall® is a registered trademark of Perusall, and the Perusall logo is the exclusive property of Perusall®, used here under its brand guidelines. The Bodyswaps logo is a trademark of Bodyswaps. Both identify partner-hosted sessions.</p>`;
 
 $('#chips').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
