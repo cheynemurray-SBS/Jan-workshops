@@ -19,7 +19,7 @@
 --maroon:#7a2426;--rich:#3b0006;--dark:#580e0e;--red:#a6192d;
 --neutral:light-dark(#ede5d2,#2a1516);--wash:light-dark(#f7f3ea,#241112);--line:light-dark(#d9d9d6,#474342);
 --card:light-dark(#ffffff,#2a1617);--link:light-dark(#a6192d,#ff9a9f);--head:light-dark(#7a2426,#f3ece4);
---tb:#ede5d2;--tk:#a6192d;--ti:#c7c9c7}
+--tb:#ede5d2;--tk:#a6192d;--ti:#c7c9c7;--tp:#807876;--ts:#474342}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 @property --rz{syntax:"<angle>";inherits:true;initial-value:16deg}
 @property --rx{syntax:"<angle>";inherits:true;initial-value:52deg}
@@ -82,7 +82,7 @@ h1{font:700 clamp(40px,5.6vw,64px)/1.0 Oswald,Rift,sans-serif;text-transform:upp
 .ev .f{left:0;bottom:0;width:100%;height:calc(var(--h) + var(--lift,0px));transform-origin:bottom;transform:rotateX(-90deg);background:linear-gradient(0deg,rgba(0,0,0,.35),rgba(0,0,0,.15)),var(--c)}
 .ev .r{right:0;top:0;width:calc(var(--h) + var(--lift,0px));height:100%;transform-origin:right;transform:rotateY(90deg);background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.3)),var(--c)}
 .ev:hover,.ev:focus-visible,.ev.on{--lift:14px}
-.ev .lb{position:absolute;left:50%;top:50%;translate:-50% -50%;transform:translateZ(calc(var(--h) + var(--lift,0px) + 24px)) rotateZ(calc(-1*var(--rz))) rotateX(calc(-1*var(--rx)));padding:3px 9px;border-radius:999px;background:#fff;color:#3b0006;font:600 12px/1.35 Oswald,Rift,sans-serif;letter-spacing:.03em;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(0,0,0,.6);cursor:pointer;pointer-events:auto;transition:background .2s,color .2s}
+.ev .lb{position:absolute;left:50%;top:50%;translate:-50% -50%;transform:translateZ(calc(var(--h) + var(--lift,0px) + 24px + var(--lz,0px))) rotateZ(calc(-1*var(--rz))) rotateX(calc(-1*var(--rx)));padding:3px 9px;border-radius:999px;background:#fff;color:#3b0006;font:600 12px/1.35 Oswald,Rift,sans-serif;letter-spacing:.03em;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(0,0,0,.6);cursor:pointer;pointer-events:auto;transition:background .2s,color .2s}
 .ev .lb small{display:block;font:500 10.5px "Work Sans",sans-serif;color:#807876;letter-spacing:0}
 .ev:hover .lb,.ev:focus-visible .lb,.ev.on .lb{background:#a6192d;color:#fff}
 .ev:hover .lb small,.ev:focus-visible .lb small,.ev.on .lb small{color:#ffd9db}
@@ -200,9 +200,26 @@ h1{font:700 clamp(40px,5.6vw,64px)/1.0 Oswald,Rift,sans-serif;text-transform:upp
 .slot .meta .cd{color:var(--red);font-weight:600}
 .slot .reg{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;margin-top:8px;border-radius:999px;background:var(--maroon);color:#fff;font-weight:700;text-decoration:none;transition:gap .25s,background .25s}
 .slot .reg:hover{gap:14px;background:#a6192d}
+.slot .zoom{grid-column:1/-1;justify-self:center;font-size:14px;font-weight:600;color:light-dark(var(--maroon),#ffc9cb);text-underline-offset:3px;padding:4px 0}
 .slot.past{opacity:.55}
 .slot.past .reg{background:var(--line);color:var(--soft);pointer-events:none}
 
+/* partner session */
+#partner{margin-top:34px}
+.plk{display:flex}
+.track.partner{flex-direction:row;max-width:none}
+.track.partner .th{flex:0 0 34%;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;background:linear-gradient(150deg,#807876,#474342)}
+.track.partner .th .n{font-size:54px;top:12px}
+.track.partner .bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:16px 24px;align-items:start}
+.track.partner .bd>p,.track.partner .learn,.track.partner .fac{grid-column:1}
+.track.partner .slots{grid-column:2;grid-row:1/span 3;margin-top:0}
+.track.partner .fac .av{background:#474342}
+.track.partner + .track.partner{margin-top:18px}
+.track.partner.s .th{background:linear-gradient(150deg,#474342,#282828)}
+.track.partner.s .fac .av{background:#282828}
+.pnote{margin:18px 0 0;padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid #807876;font-size:15px;color:var(--soft)}
+.pnote b{color:var(--head)}
+@media(max-width:960px){#partner{max-width:620px}.track.partner{flex-direction:column}.track.partner .th{flex:none}.track.partner .bd{grid-template-columns:1fr}.track.partner .slots{grid-column:1;grid-row:auto}}
 /* how to register */
 .how{background:var(--wash)}
 .steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
@@ -295,16 +312,16 @@ footer a{color:#fff}
 <section class="hero" id="workshops" aria-labelledby="h1">
   <div class="wrap">
     <div>
-      <span class="kick"><i></i>Live on Microsoft Teams</span>
+      <span class="kick"><i></i>Live online</span>
       <h1 id="h1">January workshops for faculty</h1>
-      <p class="lede">Get ready for the new term with short, hands-on sessions on Canvas and Kaltura. Each workshop runs one hour on Microsoft Teams, and each topic is offered twice, so you can pick the time that works for you.</p>
+      <p class="lede">Get ready for the new term with short, hands-on sessions on Canvas, Kaltura, Perusall, and Bodyswaps. Our team's workshops run one hour on Microsoft Teams, with each topic offered twice, and our partners Perusall and Bodyswaps are hosting their own sessions.</p>
       <div class="btns">
         <a class="btn w" href="#sessions">Choose a session <span aria-hidden="true">↓</span></a>
         <a class="btn o" href="#path">See the learning path</a>
       </div>
       <ul class="facts">
-        <li><b data-count="6">6</b>Sessions</li>
-        <li><b data-count="3">3</b>Topics</li>
+        <li><b data-count="8">8</b>Sessions</li>
+        <li><b data-count="5">5</b>Topics</li>
         <li><b data-count="1">1</b>Hour each</li>
       </ul>
     </div>
@@ -312,7 +329,7 @@ footer a{color:#fff}
       <div class="scene" id="scene">
         <span class="mon">January 2027</span>
         <div class="cam" id="cam"><div class="stage" id="stage"><div class="plate"></div></div></div>
-        <div class="legend"><span><i style="background:var(--tb)"></i>Canvas Basics</span><span><i style="background:var(--tk)"></i>Kaltura</span><span><i style="background:var(--ti)"></i>Canvas Intermediate</span></div>
+        <div class="legend"><span><i style="background:var(--tb)"></i>Canvas Basics</span><span><i style="background:var(--tk)"></i>Kaltura</span><span><i style="background:var(--ti)"></i>Canvas Intermediate</span><span><i style="background:var(--tp)"></i>Perusall</span><span><i style="background:var(--ts)"></i>Bodyswaps</span></div>
       </div>
       <div id="spanel" aria-live="polite"><p class="hint">Tap a raised day to see that session and register.</p></div>
     </div>
@@ -336,6 +353,7 @@ footer a{color:#fff}
     <p class="lede">Each button opens that session's own registration page. Seats are limited, so register early.</p>
     <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
     <div class="tracks" id="tracks"></div>
+    <div id="partner"></div>
   </div>
 </section>
 
@@ -349,6 +367,7 @@ footer a{color:#fff}
       <li class="reveal"><b>Fill in the form</b><p>Enter your email, first and last name, department, and phone number, then select Register.</p></li>
       <li class="reveal"><b>Join on Teams</b><p>Join the session on Microsoft Teams at its scheduled time.</p></li>
     </ol>
+    <p class="pnote reveal"><b>Partner sessions work a little differently.</b> Perusall's session runs on Zoom and Bodyswaps' runs on Google Meet. Register on our events page as usual. For Perusall, also register on Zoom, since Zoom sends you the meeting link.</p>
     <div class="help reveal"><span><b>Questions about a session?</b> Email its facilitator, listed on each topic above.</span><span><b>Technical help:</b> <a href="mailto:tech_support@redlands.edu">tech_support@redlands.edu</a></span></div>
   </div>
 </section>
@@ -368,25 +387,35 @@ const TRACKS = [
    learn:['Where to find Kaltura in Canvas','How to record a Kaltura video','Common ways to use Kaltura in a course']},
   {k:'i', name:'Canvas Intermediate', c:'var(--ti)', step:'Step 3', fac:'Rebekah Wright', email:'Rebekah_Wright@redlands.edu', ini:'RW',
    desc:'Next-level Canvas skills for faculty who know the basics.',
-   learn:['Building and using rubrics','Weighted assignment groups','Grading schemes, and more']}
+   learn:['Building and using rubrics','Weighted assignment groups','Grading schemes, and more']},
+  {k:'p', name:'Perusall Essentials', c:'var(--tp)', step:'Partner session', partner:true, host:'Perusall', fac:'Ryan Alexander, Perusall', email:'Iyan_Barrera-Sandri@redlands.edu', contact:'Questions: ', ini:'P',
+   desc:"Get ready for the spring semester with a practical refresher on Perusall. Whether you're new to Perusall or looking for a review, this onboarding covers the essentials and leaves time for questions.",
+   learn:['Setting up assignments','Configuring course settings','Supporting student engagement','New and improved features, plus best practices']},
+  {k:'s', name:'Bodyswaps Intro', c:'var(--ts)', step:'Partner session', partner:true, host:'Bodyswaps', fac:'Brittany Watkins, Bodyswaps', email:'Iyan_Barrera-Sandri@redlands.edu', contact:'Questions: ', ini:'B',
+   desc:'Bodyswaps is a virtual soft-skills tool the university has access to. Get an introduction to its features and how you might use it with students.',
+   learn:['Pre-built modules','AI-generated scenarios','Interview feedback and reflections']}
 ];
 /* sessions: id, track, day (Jan 2027), start hour (24h), label */
 const S = [
   {id:289,t:'b',d:5, h:10,time:'10-11 a.m.'},
   {id:290,t:'b',d:7, h:13,time:'1-2 p.m.'},
-  {id:292,t:'k',d:8, h:10,time:'10-11 a.m.'},
+  {id:295,t:'s',d:8, h:11,time:'11 a.m.-noon',where:'Google Meet'},
+  {id:292,t:'k',d:8, h:14,time:'2-3 p.m.'},
   {id:293,t:'k',d:11,h:14,time:'2-3 p.m.'},
   {id:291,t:'i',d:13,h:10,time:'10-11 a.m.'},
-  {id:294,t:'i',d:20,h:10,time:'10-11 a.m.'}
+  {id:294,t:'i',d:20,h:10,time:'10-11 a.m.'},
+  /* Perusall-hosted session: register on the events page, then on Zoom for the meeting link. */
+  {id:296,t:'p',d:6,h:13,m:0,dur:45,time:'1-1:45 p.m.',where:'Zoom',zoom:'https://us02web.zoom.us/meeting/register/sJ8NW-0xSyGXTuRMmMEDIg'}
 ];
 const WD = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const WS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const dow = d => new Date(Date.UTC(2027,0,d)).getUTCDay();
 const tr = k => TRACKS.find(x => x.k===k);
-const url = s => BASE + s.id;
+const url = s => s.url || BASE + s.id;
+const where = s => s.where || 'Microsoft Teams';
 /* session end in Pacific (PST, UTC-8 in January) */
-const endMs = s => Date.UTC(2027,0,s.d,s.h+1+8);
-const startMs = s => Date.UTC(2027,0,s.d,s.h+8);
+const endMs = s => Date.UTC(2027,0,s.d,s.h+8,(s.m||0)+(s.dur||60));
+const startMs = s => Date.UTC(2027,0,s.d,s.h+8,s.m||0);
 const until = s => {
   const now = Date.now();
   if (now > endMs(s)) return {past:true, txt:'This session has passed'};
@@ -398,30 +427,32 @@ const $ = s => document.querySelector(s);
 const fullDate = s => `${WD[dow(s.d)]}, Jan. ${s.d}`;
 
 /* learning path */
-$('#tl').innerHTML = TRACKS.map((t,i) => {
+$('#tl').innerHTML = TRACKS.filter(t => !t.partner).map((t,i) => {
   const ss = S.filter(s => s.t===t.k);
   return `<li style="--c:${t.c}"><span class="dot">${i+1}</span><h3>${t.name}</h3><span class="when">Jan. ${ss.map(s=>s.d).join(' or ')}</span><p>${t.desc}</p></li>`;
 }).join('');
 
 /* tracks with session call-outs */
 $('#chips').innerHTML = `<button type="button" class="chip" data-k="all" aria-pressed="true">All topics</button>` + TRACKS.map(t => `<button type="button" class="chip" data-k="${t.k}" aria-pressed="false"><i style="--c:${t.c}"></i>${t.name}</button>`).join('');
-$('#tracks').innerHTML = TRACKS.map((t,i) => `
-  <article class="track ${t.k} reveal" data-k="${t.k}" style="--c:${t.c}">
-    <div class="th"><span class="n" aria-hidden="true">0${i+1}</span><small>${t.step} · 1 hour</small><h3>${t.name}</h3></div>
+const card = (t,i) => `
+  <article class="track ${t.k}${t.partner?' partner':''} reveal" data-k="${t.k}" style="--c:${t.c}">
+    <div class="th"><span class="n" aria-hidden="true">${t.partner ? '' : '0'+(i+1)}</span><small>${t.partner ? t.step + ' · Hosted by ' + t.host : t.step + ' · 1 hour'}</small><h3>${t.name}</h3></div>
     <div class="bd">
       <p>${t.desc}</p>
       <ul class="learn">${t.learn.map(l=>`<li>${l}</li>`).join('')}</ul>
-      <div class="fac"><span class="av">${t.ini}</span><span><b>${t.fac}</b><a href="mailto:${t.email}">${t.email}</a></span></div>
+      <div class="fac"><span class="av">${t.ini}</span><span><b>${t.fac}</b>${t.contact||''}<a href="mailto:${t.email}">${t.email}</a></span></div>
       <div class="slots">${S.filter(s=>s.t===t.k).map(s => { const u = until(s); return `
         <div class="slot${u.past?' past':''}" id="s${s.id}" style="--c:${t.c}">
           <div class="cal"><small>Jan</small><b>${s.d}</b><em>${WS[dow(s.d)]}</em></div>
           <span class="when">${fullDate(s)} · ${s.time}</span>
-          <span class="meta"><span>Microsoft Teams</span><span class="cd">${u.txt}</span></span>
-          <a class="reg" href="${url(s)}" target="_blank" rel="noopener" aria-label="Register for ${t.name}, ${fullDate(s)}, ${s.time}">${u.past ? 'Registration closed' : `Register for Jan. ${s.d}`} <span aria-hidden="true">→</span></a>
+          <span class="meta"><span>${where(s)}</span><span class="cd">${u.txt}</span></span>
+          <a class="reg" href="${url(s)}" target="_blank" rel="noopener" aria-label="Register for ${t.name}, ${fullDate(s)}, ${s.time}">${u.past ? 'Registration closed' : `Register for Jan. ${s.d}`} <span aria-hidden="true">→</span></a>${s.zoom && !u.past ? `<a class="zoom" href="${s.zoom}" target="_blank" rel="noopener">Then register on Zoom for the link&nbsp;<span aria-hidden="true">→</span></a>` : ''}
         </div>`; }).join('')}
       </div>
     </div>
-  </article>`).join('');
+  </article>`;
+$('#tracks').innerHTML = TRACKS.filter(t => !t.partner).map(card).join('');
+$('#partner').innerHTML = `<span class="kick plk"><i></i>Also in January · From our partners</span>` + TRACKS.filter(t => t.partner).map(t => card(t, 3)).join('');
 
 $('#chips').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
@@ -435,10 +466,14 @@ let html = '';
 for (let d=1; d<=31; d++){
   const col = dow(d), row = Math.floor((d + 4) / 7);
   const left = (col * 100/7 + 0.8).toFixed(2), top = (row * 100/6 + 0.8).toFixed(2);
-  const s = S.find(x => x.d===d);
-  if (s){
-    const t = tr(s.t), short = t.name.replace('Canvas ','');
-    html += `<div class="ev" role="button" tabindex="0" data-id="${s.id}" aria-label="${t.name}, ${fullDate(s)}, ${s.time}. Show session" style="left:${left}%;top:${top}%;--c:${t.c};--tc:${s.t==='k'?'#fff':'#3b0006'};--d:${(S.indexOf(s)*0.12+0.2).toFixed(2)}s"><i class="t">${d}</i><i class="f"></i><i class="r"></i><span class="lb">Jan. ${d}<small>${short}</small></span></div>`;
+  const ss = S.filter(x => x.d===d);
+  if (ss.length){
+    const cw = 13.2 / ss.length;
+    ss.forEach((s,j) => {
+      const t = tr(s.t), short = t.name.replace('Canvas ','').replace(' Essentials','').replace(' Intro','');
+      const l = (+left + j*cw).toFixed(2), w = (cw - (ss.length>1 ? 0.6 : 0)).toFixed(2);
+      html += `<div class="ev" role="button" tabindex="0" data-id="${s.id}" aria-label="${t.name}, ${fullDate(s)}, ${s.time}. Show session" style="left:${l}%;top:${top}%;width:${w}%;--lz:${j*30}px;--c:${t.c};--tc:${['k','p','s'].includes(s.t)?'#fff':'#3b0006'};--d:${(S.indexOf(s)*0.12+0.2).toFixed(2)}s"><i class="t">${ss.length>1?'':d}</i><i class="f"></i><i class="r"></i><span class="lb">Jan. ${d}<small>${short}</small></span></div>`;
+    });
   } else {
     html += `<div class="dy${col===0||col===6?' we':''}" style="left:${left}%;top:${top}%">${d}</div>`;
   }
@@ -447,9 +482,9 @@ stage.insertAdjacentHTML('beforeend', html);
 
 const panel = $('#spanel');
 function showSession(id){
-  const s = S.find(x => x.id===+id), t = tr(s.t), u = until(s);
-  document.querySelectorAll('.ev').forEach(e => e.classList.toggle('on', +e.dataset.id===s.id));
-  panel.innerHTML = `<div class="spanel" style="--c:${t.c}"><div class="dt"><small>Jan</small><b>${s.d}</b></div><div><h3>${t.name}</h3><p>${fullDate(s)} · ${s.time} · Microsoft Teams · ${u.txt}</p></div>${u.past ? '' : `<a class="reg" href="${url(s)}" target="_blank" rel="noopener">Register <span aria-hidden="true">→</span></a>`}</div>`;
+  const s = S.find(x => String(x.id)===String(id)), t = tr(s.t), u = until(s);
+  document.querySelectorAll('.ev').forEach(e => e.classList.toggle('on', e.dataset.id===String(s.id)));
+  panel.innerHTML = `<div class="spanel" style="--c:${t.c}"><div class="dt"><small>Jan</small><b>${s.d}</b></div><div><h3>${t.name}</h3><p>${fullDate(s)} · ${s.time} · ${where(s)} · ${u.txt}</p></div>${u.past ? '' : `<a class="reg" href="${url(s)}" target="_blank" rel="noopener">Register <span aria-hidden="true">→</span></a>`}</div>`;
   const slot = document.getElementById('s'+s.id);
   slot.classList.remove('hl'); void slot.offsetWidth; slot.classList.add('hl');
 }
