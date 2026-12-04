@@ -19,7 +19,7 @@
 --maroon:#7a2426;--rich:#3b0006;--dark:#580e0e;--red:#a6192d;
 --neutral:light-dark(#ede5d2,#2a1516);--wash:light-dark(#f7f3ea,#241112);--line:light-dark(#d9d9d6,#474342);
 --card:light-dark(#ffffff,#2a1617);--link:light-dark(#a6192d,#ff9a9f);--head:light-dark(#7a2426,#f3ece4);
---tb:#ede5d2;--tk:#a6192d;--ti:#c7c9c7;--tp:#807876;--ts:#474342}
+--tb:#ede5d2;--tk:#a6192d;--ti:#c7c9c7;--tp:#807876;--ts:#474342;--ta:#3b0006}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 @property --rz{syntax:"<angle>";inherits:true;initial-value:16deg}
 @property --rx{syntax:"<angle>";inherits:true;initial-value:52deg}
@@ -228,6 +228,12 @@ h1{font:700 clamp(40px,5.6vw,64px)/1.0 Oswald,Rift,sans-serif;text-transform:upp
 .pnote{margin:18px 0 0;padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid #807876;font-size:15px;color:var(--soft)}
 .pnote b{color:var(--head)}
 @media(max-width:960px){#partner{max-width:620px}.track.partner{flex-direction:column}.track.partner .th{flex:none}.track.partner .bd{grid-template-columns:1fr}.track.partner .slots{grid-column:1;grid-row:auto}}
+#featured{margin-top:26px}
+#featured .track{margin-top:0}
+.track.partner.feat .th{background:linear-gradient(150deg,#a6192d,#7a2426 45%,#3b0006)}
+.track.partner.feat .th .n{font-size:64px;opacity:.35}
+.track.partner.feat .fac .av{background:#7a2426}
+.tip{margin:0;padding:10px 14px;border-radius:10px;background:var(--neutral);font-size:14.5px;color:var(--ink)}
 /* how to register */
 .how{background:var(--wash)}
 .steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
@@ -322,14 +328,14 @@ footer a{color:#fff}
     <div>
       <span class="kick"><i></i>Live online</span>
       <h1 id="h1">January workshops for faculty</h1>
-      <p class="lede">Get ready for the new term with short, hands-on sessions on Canvas, Kaltura, Perusall, and Bodyswaps. Our team's workshops run one hour on Microsoft Teams, with each topic offered twice, and our partners Perusall and Bodyswaps are hosting their own sessions.</p>
+      <p class="lede">Get ready for the new term with short, hands-on sessions on teaching in the age of AI, Canvas, Kaltura, Perusall, and Bodyswaps. Our team's workshops run one hour on Microsoft Teams, with each topic offered twice, and our partners Perusall and Bodyswaps are hosting their own sessions.</p>
       <div class="btns">
         <a class="btn w" href="#sessions">Choose a session <span aria-hidden="true">↓</span></a>
         <a class="btn o" href="#path">See the learning path</a>
       </div>
       <ul class="facts">
-        <li><b data-count="8">8</b>Sessions</li>
-        <li><b data-count="5">5</b>Topics</li>
+        <li><b data-count="9">9</b>Sessions</li>
+        <li><b data-count="6">6</b>Topics</li>
         <li><b data-count="1">1</b>Hour each</li>
       </ul>
     </div>
@@ -337,7 +343,7 @@ footer a{color:#fff}
       <div class="scene" id="scene">
         <span class="mon">January 2027</span>
         <div class="cam" id="cam"><div class="stage" id="stage"><div class="plate"></div></div></div>
-        <div class="legend"><span><i style="background:var(--tb)"></i>Canvas Basics</span><span><i style="background:var(--tk)"></i>Kaltura</span><span><i style="background:var(--ti)"></i>Canvas Intermediate</span><span><i style="background:var(--tp)"></i>Perusall</span><span><i style="background:var(--ts)"></i>Bodyswaps</span></div>
+        <div class="legend"><span><i style="background:var(--ta);box-shadow:0 0 0 1px rgba(255,255,255,.6)"></i>AI and assignments</span><span><i style="background:var(--tb)"></i>Canvas Basics</span><span><i style="background:var(--tk)"></i>Kaltura</span><span><i style="background:var(--ti)"></i>Canvas Intermediate</span><span><i style="background:var(--tp)"></i>Perusall</span><span><i style="background:var(--ts)"></i>Bodyswaps</span></div>
       </div>
       <div id="spanel" aria-live="polite"><p class="hint">Tap a raised day to see that session and register.</p></div>
     </div>
@@ -360,6 +366,7 @@ footer a{color:#fff}
     <h2 id="ses-h">Pick a session and register</h2>
     <p class="lede">Each button opens that session's own registration page. Seats are limited, so register early.</p>
     <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+    <div id="featured"></div>
     <div class="tracks" id="tracks"></div>
     <div id="partner"></div>
   </div>
@@ -387,6 +394,9 @@ footer a{color:#fff}
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BASE = 'https://myredlandsapps.redlands.edu/events/Event/';
 const TRACKS = [
+  {k:'a', name:'Rethinking Assignments for the Age of AI', c:'var(--ta)', step:'Featured workshop', featured:true, fac:'Sawa Kurotani', email:'sawa_kurotani@redlands.edu', ini:'SK',
+   desc:"Generative AI is now part of how many students work, which invites us to reconsider how our assignments support learning and how we assess it. In this hands-on workshop, you'll take a close look at an assignment from one of your own courses.",
+   learn:["Articulate the learning goals of an existing assignment","Consider how students work through it with today's technology","Explore redesigns that foster meaningful intellectual engagement and AI literacy","Generate credible evidence of student learning"]},
   {k:'b', name:'Canvas Basics', c:'var(--tb)', step:'Step 1', fac:'Nina Lam', email:'nina_lam@redlands.edu', ini:'NL',
    desc:'An introduction to the look and feel of Canvas for faculty.',
    learn:['Copying a course into a new term','Creating assignments','Grading in Canvas, and more']},
@@ -405,6 +415,7 @@ const TRACKS = [
 ];
 /* sessions: id, track, day (Jan 2027), start hour (24h), label */
 const S = [
+  {id:297,t:'a',d:6, h:10,time:'10-11 a.m.'},
   {id:289,t:'b',d:5, h:10,time:'10-11 a.m.'},
   {id:290,t:'b',d:7, h:13,time:'1-2 p.m.'},
   {id:295,t:'s',d:8, h:11,time:'11 a.m.-noon',where:'Google Meet'},
@@ -435,7 +446,7 @@ const $ = s => document.querySelector(s);
 const fullDate = s => `${WD[dow(s.d)]}, Jan. ${s.d}`;
 
 /* learning path */
-$('#tl').innerHTML = TRACKS.filter(t => !t.partner).map((t,i) => {
+$('#tl').innerHTML = TRACKS.filter(t => !t.partner && !t.featured).map((t,i) => {
   const ss = S.filter(s => s.t===t.k);
   return `<li style="--c:${t.c}"><span class="dot">${i+1}</span><h3>${t.name}</h3><span class="when">Jan. ${ss.map(s=>s.d).join(' or ')}</span><p>${t.desc}</p></li>`;
 }).join('');
@@ -443,11 +454,11 @@ $('#tl').innerHTML = TRACKS.filter(t => !t.partner).map((t,i) => {
 /* tracks with session call-outs */
 $('#chips').innerHTML = `<button type="button" class="chip" data-k="all" aria-pressed="true">All topics</button>` + TRACKS.map(t => `<button type="button" class="chip" data-k="${t.k}" aria-pressed="false"><i style="--c:${t.c}"></i>${t.name}</button>`).join('');
 const card = (t,i) => `
-  <article class="track ${t.k}${t.partner?' partner':''} reveal" data-k="${t.k}" style="--c:${t.c}">
-    <div class="th">${t.logo ? `<span class="plogo"><img src="${t.logo}" data-web="${t.logoWeb}" alt="${t.logoAlt}" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.web}else{this.parentNode.remove()}"></span>` : ''}<span class="n" aria-hidden="true">${t.partner ? '' : '0'+(i+1)}</span><small>${t.partner ? t.step + ' · Hosted by ' + t.host : t.step + ' · 1 hour'}</small><h3>${t.name}</h3></div>
+  <article class="track ${t.k}${t.partner?' partner':''}${t.featured?' partner feat':''} reveal" data-k="${t.k}" style="--c:${t.c}">
+    <div class="th">${t.logo ? `<span class="plogo"><img src="${t.logo}" data-web="${t.logoWeb}" alt="${t.logoAlt}" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.web}else{this.parentNode.remove()}"></span>` : ''}<span class="n" aria-hidden="true">${t.partner ? '' : t.featured ? 'AI' : '0'+(i+1)}</span><small>${t.partner ? t.step + ' · Hosted by ' + t.host : t.step + ' · 1 hour'}</small><h3>${t.name}</h3></div>
     <div class="bd">
       <p>${t.desc}</p>
-      <ul class="learn">${t.learn.map(l=>`<li>${l}</li>`).join('')}</ul>
+      <ul class="learn">${t.learn.map(l=>`<li>${l}</li>`).join('')}</ul>${t.featured ? '<p class="tip"><b>Bring an assignment</b> from one of your courses to work on during the session.</p>' : ''}
       <div class="fac"><span class="av">${t.ini}</span><span><b>${t.fac}</b>${t.contact||''}<a href="mailto:${t.email}">${t.email}</a></span></div>
       <div class="slots">${S.filter(s=>s.t===t.k).map(s => { const u = until(s); return `
         <div class="slot${u.past?' past':''}" id="s${s.id}" style="--c:${t.c}">
@@ -459,7 +470,8 @@ const card = (t,i) => `
       </div>
     </div>
   </article>`;
-$('#tracks').innerHTML = TRACKS.filter(t => !t.partner).map(card).join('');
+$('#featured').innerHTML = TRACKS.filter(t => t.featured).map(t => `<span class="kick plk"><i></i>Featured · Teaching in the age of AI</span>` + card(t, 0)).join('');
+$('#tracks').innerHTML = TRACKS.filter(t => !t.partner && !t.featured).map(card).join('');
 $('#partner').innerHTML = `<span class="kick plk"><i></i>Also in January · From our partners</span>` + TRACKS.filter(t => t.partner).map(t => card(t, 3)).join('') + `<p class="tm">Perusall® is a registered trademark of Perusall, and the Perusall logo is the exclusive property of Perusall®, used here under its brand guidelines. The Bodyswaps logo is a trademark of Bodyswaps. Both identify partner-hosted sessions.</p>`;
 
 $('#chips').addEventListener('click', e => {
@@ -478,9 +490,9 @@ for (let d=1; d<=31; d++){
   if (ss.length){
     const cw = 13.2 / ss.length;
     ss.forEach((s,j) => {
-      const t = tr(s.t), short = t.name.replace('Canvas ','').replace(' Essentials','').replace(' Intro','');
+      const t = tr(s.t), short = t.name.replace('Canvas ','').replace(' Essentials','').replace(' Intro','').replace('Rethinking Assignments for the Age of AI','AI + assignments');
       const l = (+left + j*cw).toFixed(2), w = (cw - (ss.length>1 ? 0.6 : 0)).toFixed(2);
-      html += `<div class="ev" role="button" tabindex="0" data-id="${s.id}" aria-label="${t.name}, ${fullDate(s)}, ${s.time}. Show session" style="left:${l}%;top:${top}%;width:${w}%;--lz:${j*30}px;--c:${t.c};--tc:${['k','p','s'].includes(s.t)?'#fff':'#3b0006'};--d:${(S.indexOf(s)*0.12+0.2).toFixed(2)}s"><i class="t">${ss.length>1?'':d}</i><i class="f"></i><i class="r"></i><span class="lb">Jan. ${d}<small>${short}</small></span></div>`;
+      html += `<div class="ev" role="button" tabindex="0" data-id="${s.id}" aria-label="${t.name}, ${fullDate(s)}, ${s.time}. Show session" style="left:${l}%;top:${top}%;width:${w}%;--lz:${(ss.length>1?30:0)+j*32}px;--c:${t.c};--tc:${['k','p','s','a'].includes(s.t)?'#fff':'#3b0006'};--d:${(S.indexOf(s)*0.12+0.2).toFixed(2)}s"><i class="t">${ss.length>1?'':d}</i><i class="f"></i><i class="r"></i><span class="lb">Jan. ${d}<small>${short}</small></span></div>`;
     });
   } else {
     html += `<div class="dy${col===0||col===6?' we':''}" style="left:${left}%;top:${top}%">${d}</div>`;
