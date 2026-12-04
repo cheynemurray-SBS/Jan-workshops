@@ -535,5 +535,10 @@ if ('IntersectionObserver' in window){
 }
 }
 </script>
+<script>
+/* Open at a section when arriving from the Faculty Hub (same-site note in localStorage) */
+(function(){try{var j=JSON.parse(localStorage.getItem("rlJump")||"null");if(!j)return;localStorage.removeItem("rlJump");if(Date.now()-j.t>120000||j.p!=="finals")return;var go=function(){var el=document.getElementById(j.id);if(!el)return;el.scrollIntoView({block:"start"});if(window.self!==window.top){parent.postMessage({type:"frameScroll",top:Math.round(el.getBoundingClientRect().top+window.scrollY)},"*")}};if(document.readyState==="complete")setTimeout(go,400);else addEventListener("load",function(){setTimeout(go,400)})}catch(e){}})();
+</script>
 </body>
+</html>
 </html>
