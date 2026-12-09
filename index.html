@@ -107,8 +107,8 @@ h1{font:700 clamp(40px,5.6vw,64px)/1.0 Oswald,Rift,sans-serif;text-transform:upp
 .fhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
 .jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:none;color:light-dark(var(--maroon),#ffc9cb);border-bottom:2px solid currentColor;transition:gap .25s}
 .jump:hover{gap:12px}
-.fgrid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px;perspective:1300px;isolation:isolate}
-.fgrid::before{content:"";position:absolute;left:8%;right:8%;top:62px;height:2px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 16px);background-size:32px 2px;animation:march2 1.2s linear infinite;opacity:.5;z-index:-1}
+.fgrid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:20px;margin-top:32px;perspective:1300px;isolation:isolate}
+.fgrid::before{content:"";position:absolute;left:8%;right:38%;top:62px;height:2px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 16px);background-size:32px 2px;animation:march2 1.2s linear infinite;opacity:.5;z-index:-1}
 @keyframes march2{to{background-position:32px 0}}
 .fcard{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px 24px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;overflow:hidden;box-shadow:0 18px 40px -30px rgba(59,0,6,.55);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s}
 .fcard::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),light-dark(rgba(166,25,45,.09),rgba(255,201,203,.1)),transparent 65%)}
@@ -128,11 +128,12 @@ h1{font:700 clamp(40px,5.6vw,64px)/1.0 Oswald,Rift,sans-serif;text-transform:upp
 .fcard p{margin:0;color:var(--soft);font-size:15.5px;flex:1}
 .fgo{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;color:light-dark(var(--maroon),#ffc9cb);transition:gap .25s}
 .fcard:hover .fgo{gap:14px}
-.fcard.book{background:linear-gradient(150deg,#7a2426,#580e0e 60%,#3b0006);color:#fff;border:0}
+.fcard.book{grid-column:3;grid-row:1/span 2;justify-content:center;gap:12px;background:linear-gradient(150deg,#7a2426,#580e0e 60%,#3b0006);color:#fff;border:0}
 .fcard.book .fn{-webkit-text-stroke-color:rgba(255,255,255,.25)}
 .fcard.book .ftag{color:#f3c9cc}
 .fcard.book h3{color:#fff}
-.fcard.book p{color:#f7ebe3}
+.fcard.book p{color:#f7ebe3;flex:0 0 auto}
+.fgrid::before{display:none}
 .fcard.book .fic{stroke:#fff}
 .fcard.book .fic .pulse{fill:#fff}
 .fcard.book .fgo{align-self:flex-start;background:#fff;color:#7a2426;padding:0 18px;min-height:44px;border-radius:999px}
@@ -142,7 +143,7 @@ h1{font:700 clamp(40px,5.6vw,64px)/1.0 Oswald,Rift,sans-serif;text-transform:upp
 .leadin .arr{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--maroon);color:#fff;font-weight:700;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 .leadin:hover .lt{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:960px){.fgrid{grid-template-columns:1fr;max-width:620px}.fgrid::before{left:44px;right:auto;top:30px;bottom:30px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--red) 0 8px,transparent 8px 16px);background-size:2px 32px}}
+@media(max-width:960px){.fgrid{grid-template-columns:1fr;max-width:620px}.fcard.book{grid-column:auto;grid-row:auto}.fgrid::before{left:44px;right:auto;top:30px;bottom:30px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--red) 0 8px,transparent 8px 16px);background-size:2px 32px}}
 /* learning path */
 .path{background:var(--neutral);position:relative;overflow:hidden;isolation:isolate}
 .tl{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
@@ -286,7 +287,7 @@ footer a{color:#fff}
       <div>
         <span class="kick"><i></i>Finishing the term</span>
         <h2 id="fin-h">Tools for your gradebook and final grades</h2>
-        <p class="lede">While we get ready for finals, we'd like to share some tools for your Canvas gradebook and for submitting grades. If you'd like a hand, book time with our team.</p>
+        <p class="lede">While we get ready for finals, we'd like to share some tools for your Canvas gradebook, submitting and exporting grades, and backing up your course. If you'd like a hand, book time with our team.</p>
       </div>
       <a class="jump" href="#workshops">Skip to January workshops <span aria-hidden="true">↓</span></a>
     </div>
@@ -307,8 +308,24 @@ footer a{color:#fff}
         <p>Set your course's grading scheme, then move final grades from Canvas into Colleague.</p>
         <span class="fgo">Open the guide <span aria-hidden="true">→</span></span>
       </a>
-      <a class="fcard book reveal" href="https://bookings.cloud.microsoft/book/InstructionalTechnologyServices@uredlands.onmicrosoft.com/?ismsaljsauthenabled=true" target="_blank" rel="noopener">
+      <a class="fcard reveal" href="https://redlands.instructure.com/courses/9979/pages/exporting-your-gradebook" target="_blank" rel="noopener">
         <span class="fn" aria-hidden="true">03</span>
+        <span class="ftag">Canvas guide</span>
+        <svg class="fic" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8"/><path class="flow" d="M25 20v14"/><path d="M20 29l5 5 5-5"/></svg>
+        <h3>Grade Export</h3>
+        <p>Download a copy of your Canvas gradebook so you have your final grades on file.</p>
+        <span class="fgo">Open the guide <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="fcard reveal" href="https://redlands.instructure.com/courses/9979/pages/backing-up-your-canvas" target="_blank" rel="noopener">
+        <span class="fn" aria-hidden="true">04</span>
+        <span class="ftag">Canvas guide</span>
+        <svg class="fic" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="10" rx="2"/><path d="M9 20v18h30V20"/><path d="M19 27h10"/><path class="tick" d="M18 33l4 3 8-8"/></svg>
+        <h3>Course Backup</h3>
+        <p>Save a backup copy of your Canvas course content before the term closes.</p>
+        <span class="fgo">Open the guide <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="fcard book reveal" href="https://bookings.cloud.microsoft/book/InstructionalTechnologyServices@uredlands.onmicrosoft.com/?ismsaljsauthenabled=true" target="_blank" rel="noopener">
+        <span class="fn" aria-hidden="true">05</span>
         <span class="ftag">One-on-one support</span>
         <svg class="fic" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M6 20h36M16 6v8M32 6v8"/><circle class="pulse" cx="24" cy="31" r="4"/></svg>
         <h3>Book a consultation</h3>
@@ -540,5 +557,4 @@ if ('IntersectionObserver' in window){
 (function(){try{var j=JSON.parse(localStorage.getItem("rlJump")||"null");if(!j)return;localStorage.removeItem("rlJump");if(Date.now()-j.t>120000||j.p!=="finals")return;var go=function(){var el=document.getElementById(j.id);if(!el)return;el.scrollIntoView({block:"start"});if(window.self!==window.top){parent.postMessage({type:"frameScroll",top:Math.round(el.getBoundingClientRect().top+window.scrollY)},"*")}};if(document.readyState==="complete")setTimeout(go,400);else addEventListener("load",function(){setTimeout(go,400)})}catch(e){}})();
 </script>
 </body>
-</html>
 </html>
